@@ -139,6 +139,12 @@ opt-level = 1
 [profile.dev.package.texturecraft-bake]
 opt-level = 1
 
+[profile.dev.package.texturecraft-compose]
+opt-level = 1
+
+[profile.dev.package.texturecraft-geom]
+opt-level = 1
+
 [profile.release]
 lto = "thin"
 codegen-units = 1
