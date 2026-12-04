@@ -582,7 +582,11 @@ fn layer_row(app: &mut TextureCraftApp, ui: &mut Ui, layer: &Layer, depth: usize
         if !mask_enabled {
             painter.line_segment([mask_rect.left_top(), mask_rect.right_bottom()], Stroke::new(HIDDEN_STRIKE_WIDTH, tokens.danger));
         }
-        thumbnail_context_menu(ui, &mask_response, mask_label, &layer.name, mask_target, |ui| mask_management_menu(app, ui, layer, true));
+        thumbnail_context_menu(ui, &mask_response, mask_label, &layer.name, mask_target, |ui| {
+            mask_management_menu(app, ui, layer, true);
+            ui.separator();
+            crate::layer_toolbar::effect_menu_items(app, ui, layer, false, true);
+        });
         effect_stack_thumbnail(app, &painter, &tokens, &mask_response, mask_stack);
         ui.ctx().accesskit_node_builder(mask_response.id, |node| node.set_description(if mask_enabled { tr("Mask on") } else { tr("Mask off") }));
 
@@ -1389,7 +1393,7 @@ fn layer_context_menu(app: &mut TextureCraftApp, ui: &mut Ui, layer: &Layer, con
     };
     run(app, ui, tr("Paste effect"), "effect.paste", params, paste_effect);
     let paste_instance = crate::menus::enabled(app, "layer.pasteInstance");
-    run(app, ui, tr("Paste as instance"), "layer.pasteInstance", json!({}), paste_instance);
+    run(app, ui, tr("Paste layer as instance"), "layer.pasteInstance", json!({}), paste_instance);
     run(app, ui, tr("Duplicate layer(s)"), "layer.duplicate", json!({"layer": layer_id}), true);
     let many_sets = app.session.set_count() > 1;
     run(app, ui, tr("Instantiate across texture sets"), "layer.instantiateAll", json!({"layer": layer_id}), many_sets);
@@ -1418,7 +1422,7 @@ fn layer_context_menu(app: &mut TextureCraftApp, ui: &mut Ui, layer: &Layer, con
     });
     if !content_thumbnail || has_content_stack {
         ui.separator();
-        crate::layer_toolbar::effect_menu_items(app, ui, layer, content_thumbnail);
+        crate::layer_toolbar::effect_menu_items(app, ui, layer, content_thumbnail, false);
     }
 }
 
